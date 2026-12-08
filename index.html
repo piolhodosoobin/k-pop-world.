@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="K-pop World - Descobre grupos, música e o mundo do K-pop.">
+<title>K-pop World | The World of K-pop</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --bg: #090910;
+  --panel: #12121d;
+  --panel2: #191927;
+  --text: #f5f2fa;
+  --muted: #aaa6b9;
+  --accent: #c5a3ff;
+  --accent2: #edb8df;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+button, input { font: inherit; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9,9,16,.91);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 17px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo span { color: var(--accent); }
+
+nav {
+  display: flex;
+  gap: 23px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: .2s;
+}
+
+nav a:hover { color: var(--accent); }
+
+.hero {
+  min-height: 480px;
+  padding: 95px 24px 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(139,91,204,.24), transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(190,105,173,.12), transparent 40%),
+    var(--bg);
+}
+
+.hero-content { max-width: 760px; }
+
+.tag {
+  display: inline-block;
+  color: var(--accent);
+  border: 1px solid rgba(197,163,255,.35);
+  background: rgba(197,163,255,.08);
+  border-radius: 30px;
+  padding: 7px 17px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 530px;
+  margin: auto;
+  font-size: 16px;
+}
+
+.hero-buttons {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 23px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .2s;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #171020;
+}
+
+.btn-primary:hover { background: #dfc9ff; transform: translateY(-2px); }
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: rgba(255,255,255,.03);
+}
+
+.btn-outline:hover { border-color: var(--accent); }
+
+section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 65px 24px;
+}
+
+.section-label {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 37px;
+  margin-top: 7px;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: -35px;
+  position: relative;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--accent);
+}
+
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0 24px;
+}
+
+.search {
+  flex: 1;
+  min-width: 200px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  outline: none;
+}
+
+.search:focus { border-color: var(--accent); }
+
+.filter {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: var(--accent);
+  color: #171020;
+  border-color: var(--accent);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.group-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+  position: relative;
+  transition: .25s;
+  overflow: hidden;
+}
+
+.group-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(197,163,255,.5);
+  background: var(--panel2);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.group-symbol {
+  width: 49px;
+  height: 49px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #332544, #1d1b2c);
+  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.favorite {
+  background: transparent;
+  border: none;
+  color: #777386;
+  font-size: 22px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.favorite.selected { color: #edb8df; }
+
+.group-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin-top: 18px;
+}
+
+.group-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 39px;
+}
+
+.card-bottom {
+  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-bottom span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.details {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.empty {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 45px 10px;
+  grid-column: 1/-1;
+}
+
+.about-box {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(197,163,255,.13), transparent 50%),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 35px;
+  margin-top: 25px;
+}
+
+.about-box p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 700px;
+  margin-top: 12px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer strong { color: var(--accent); }
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0,0,0,.8);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show { display: flex; }
+
+.modal-content {
+  width: min(440px, 100%);
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 28px;
+  position: relative;
+}
+
+.modal-content h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--accent);
+  font-size: 29px;
+}
+
+.modal-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.close {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.modal-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  nav { gap: 11px; }
+  nav a { font-size: 11px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 480px) {
+  .nav { flex-wrap: wrap; justify-content: center; }
+  nav { width: 100%; justify-content: center; }
+  .hero { min-height: 410px; padding: 70px 20px; }
+  .hero h1 { letter-spacing: -2px; }
+  .grid { grid-template-columns: 1fr; }
+  .stats { gap: 8px; }
+  .stat { padding: 14px 5px; }
+  .stat strong { font-size: 22px; }
+  .section-title { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#home">K-pop<span>World.</span></a>
+    <nav>
+      <a href="#home">Início</a>
+      <a href="#groups">Grupos</a>
+      <a href="#favorites">Favoritos</a>
+      <a href="#about">Sobre</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">Your universe. Your music.</span>
+    <h1>Welcome to<br><span>K-pop World.</span></h1>
+    <p>
+      Um universo dedicado ao K-pop, aos artistas,
+      à música e a tudo aquilo que torna este mundo especial.
+    </p>
+    <div class="hero-buttons">
+      <a href="#groups" class="btn btn-primary">Explorar grupos →</a>
+      <a href="#about" class="btn btn-outline">Descobrir mais</a>
+    </div>
+  </div>
+</div>
+
+<section class="stats">
+  <div class="stat">
+    <strong id="groupCount">12</strong>
+    <span>Grupos</span>
+  </div>
+  <div class="stat">
+    <strong id="favoriteCount">0</strong>
+    <span>Favoritos</span>
+  </div>
+  <div class="stat">
+    <strong>∞</strong>
+    <span>Música para descobrir</span>
+  </div>
+</section>
+
+<section id="groups">
+  <span class="section-label">Explore the universe</span>
+  <h2 class="section-title">Discover K-pop</h2>
+  <p class="section-description">
+    Descobre os teus grupos favoritos e encontra novas músicas.
+  </p>
+
+  <div class="toolbar">
+    <input
+      class="search"
+      type="search"
+      id="search"
+      placeholder="⌕  Procurar um grupo..."
+      aria-label="Procurar grupos"
+    >
+    <button class="filter active" data-filter="all">Todos</button>
+    <button class="filter" data-filter="favorites">★ Favoritos</button>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-category="all">Todos os grupos</button>
+    <button class="filter" data-category="boy">Boy groups</button>
+    <button class="filter" data-category="girl">Girl groups</button>
+    <button class="filter" data-category="other">Outros</button>
+  </div>
+
+  <div class="grid" id="groupGrid">
+    <p class="empty" id="empty">Não foram encontrados grupos. Tenta outra pesquisa!</p>
+  </div>
+</section>
+
+<section id="favorites">
+  <span class="section-label">Your collection</span>
+  <h2 class="section-title">Your Favorites ♡</h2>
+  <p class="section-description">
+    Guarda os grupos de que mais gostas clicando na estrela.
+  </p>
+  <div class="about-box">
+    <h3 id="favoriteMessage">Ainda não tens favoritos!</h3>
+    <p>
+      Vai à secção de grupos e seleciona a estrela
+      dos teus grupos preferidos. Eles ficarão guardados
+      neste navegador.
+    </p>
+  </div>
+</section>
+
+<section id="about">
+  <span class="section-label">About us</span>
+  <h2 class="section-title">More than music.</h2>
+  <div class="about-box">
+    <h3>Welcome to K-pop World. ✦</h3>
+    <p>
+      O K-pop World é um espaço dedicado à música
+      sul-coreana e aos artistas que inspiram fãs
+      de todo o mundo.
+    </p>
+    <p>
+      Explora grupos, descobre novos artistas,
+      cria a tua coleção de favoritos e aproveita
+      tudo aquilo que o universo K-pop tem para oferecer.
+    </p>
+    <p><strong style="color:var(--accent)">Made for K-pop fans, with love.</strong></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 <strong>K-pop World</strong> · Made with ♡ for K-pop fans.</p>
+  <p style="margin-top:5px">Um projeto de fã, sem associação oficial aos artistas ou agências.</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="close" id="closeModal" aria-label="Fechar">×</button>
+    <h2 id="modalTitle">Group</h2>
+    <p id="modalDescription"></p>
+    <a class="modal-link" id="officialLink" href="#" target="_blank" rel="noopener noreferrer">Visitar site oficial ↗</a>
+  </div>
+</div>
+
+<script>
+const groups = [
+  {
+    name: "TXT",
+    symbol: "TXT",
+    category: "boy",
+    type: "Boy group",
+    description: "Tomorrow X Together. Um grupo conhecido pela sua identidade musical e universos criativos.",
+    link: "https://ibighit.com/txt/"
+  },
+  {
+    name: "Stray Kids",
+    symbol: "SKZ",
+    category: "boy",
+    type: "Boy group",
+    description: "Um grupo conhecido pela sua energia, identidade musical e produção própria.",
+    link: "https://straykids.jype.com/"
+  },
+  {
+    name: "SEVENTEEN",
+    symbol: "SVT",
+    category: "boy",
+    type: "Boy group",
+    description: "Um grupo reconhecido pelas suas performances, coreografias e trabalho em equipa.",
+    link: "https://www.seventeen-17.com/"
+  },
+  {
+    name: "IVE",
+    symbol: "IVE",
+    category: "girl",
+    type: "Girl group",
+    description: "Um grupo conhecido pela sua presença em palco e músicas marcantes.",
+    link: "https://ive-official.com/"
+  },
+  {
+    name: "TWICE",
+    symbol: "TW",
+    category: "girl",
+    type: "Girl group",
+    description: "Um grupo com uma discografia diversificada e uma carreira internacional.",
+    link: "https://twice.jype.com/"
+  },
+  {
+    name: "NewJeans",
+    symbol: "NJ",
+    category: "girl",
+    type: "Girl group",
+    description: "Um grupo conhecido pela sua sonoridade e identidade visual.",
+    link: "https://www.instagram.com/newjeans_official/"
+  },
+  {
+    name: "NMIXX",
+    symbol: "NX",
+    category: "girl",
+    type: "Girl group",
+    description: "Um grupo conhecido pela experimentação musical e pelas performances vocais.",
+    link: "https://nmixx.jype.com/"
+  },
+  {
+    name: "BTS",
+    symbol: "BTS",
+    category: "boy",
+    type: "Boy group",
+    description: "Um dos nomes mais conhecidos mundialmente no universo K-pop.",
+    link: "https://ibighit.com/bts/"
+  },
+  {
+    name: "ENHYPEN",
+    symbol: "EN-",
+    category: "boy",
+    type: "Boy group",
+    description: "Um grupo conhecido pelas suas narrativas visuais e conceitos musicais.",
+    link: "https://enhypen-official.jp/"
+  },
+  {
+    name: "ATEEZ",
+    symbol: "ATZ",
+    category: "boy",
+    type: "Boy group",
+    description: "Um grupo conhecido pelas suas performances intensas e presença em palco.",
+    link: "https://ateez.kqent.com/"
+  },
+  {
+    name: "NEXZ",
+    symbol: "NZ",
+    category: "boy",
+    type: "Boy group",
+    description: "Um grupo que faz parte da nova geração de artistas de K-pop.",
+    link: "https://nexz.jype.com/"
+  },
+  {
+    name: "TNX",
+    symbol: "TNX",
+    category: "boy",
+    type: "Boy group",
+    description: "Um grupo de K-pop com uma identidade musical própria.",
+    link: "https://www.instagram.com/tnx_official/"
+  },
+  {
+    name: "Outro",
+    symbol: "＋",
+    category: "other",
+    type: "Discover",
+    description: "Há muitos outros grupos para descobrir! Este espaço representa todos os artistas que ainda vais conhecer.",
+    link: "https://www.youtube.com/"
+  }
+];
+
+const grid = document.getElementById("groupGrid");
+const search = document.getElementById("search");
+const modal = document.getElementById("modal");
+
+let currentFilter = "all";
+let currentCategory = "all";
+
+let favorites = [];
+try {
+  favorites = JSON.parse(localStorage.getItem("kpw-favorites")) || [];
+} catch (error) {
+  favorites = [];
+}
+
+function saveFavorites() {
+  localStorage.setItem("kpw-favorites", JSON.stringify(favorites));
+}
+
+function renderGroups() {
+  const term = search.value.toLowerCase().trim();
+
+  const filtered = groups.filter(group => {
+    const matchesSearch = group.name.toLowerCase().includes(term);
+    const matchesFavorite = currentFilter !== "favorites" || favorites.includes(group.name);
+    const matchesCategory = currentCategory === "all" || group.category === currentCategory;
+
+    return matchesSearch && matchesFavorite && matchesCategory;
+  });
+
+  grid.innerHTML = "";
+
+  document.getElementById("empty").style.display =
+    filtered.length === 0 ? "block" : "none";
+
+  filtered.forEach(group => {
+    const isFavorite = favorites.includes(group.name);
+
+    const card = document.createElement("article");
+    card.className = "group-card";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const symbol = document.createElement("div");
+    symbol.className = "group-symbol";
+    symbol.textContent = group.symbol;
+
+    const favorite = document.createElement("button");
+    favorite.className = "favorite" + (isFavorite ? " selected" : "");
+    favorite.textContent = isFavorite ? "★" : "☆";
+    favorite.setAttribute("aria-label", isFavorite ? "Remover favorito" : "Adicionar favorito");
+    favorite.setAttribute("aria-pressed", String(isFavorite));
+
+    favorite.addEventListener("click", () => {
+      if (favorites.includes(group.name)) {
+        favorites = favorites.filter(name => name !== group.name);
+      } else {
+        favorites.push(group.name);
+      }
+      saveFavorites();
+      renderGroups();
+      updateFavorites();
+    });
+
+    top.append(symbol, favorite);
+
+    const heading = document.createElement("h3");
+    heading.textContent = group.name;
+
+    const description = document.createElement("p");
+    description.textContent = group.description;
+
+    const bottom = document.createElement("div");
+    bottom.className = "card-bottom";
+
+    const type = document.createElement("span");
+    type.textContent = group.type;
+
+    const details = document.createElement("button");
+    details.className = "details";
+    details.textContent = "Explorar →";
+    details.addEventListener("click", () => openModal(group));
+
+    bottom.append(type, details);
+    card.append(top, heading, description, bottom);
+    grid.appendChild(card);
+  });
+}
+
+function updateFavorites() {
+  document.getElementById("favoriteCount").textContent = favorites.length;
+
+  const message = document.getElementById("favoriteMessage");
+
+  if (favorites.length === 0) {
+    message.textContent = "Ainda não tens favoritos!";
+  } else {
+    message.textContent = "Os teus " + favorites.length + " grupos favoritos: " + favorites.join(", ");
+  }
+}
+
+function openModal(group) {
+  document.getElementById("modalTitle").textContent = group.name;
+  document.getElementById("modalDescription").textContent = group.description;
+
+  const link = document.getElementById("officialLink");
+  link.href = group.link;
+
+  modal.classList.add("show");
+  document.getElementById("closeModal").focus();
+}
+
+function closeModal() {
+  modal.classList.remove("show");
+}
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+search.addEventListener("input", renderGroups);
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+
+    document.querySelectorAll("[data-filter]").forEach(b => {
+      b.classList.toggle("active", b === button);
+    });
+
+    renderGroups();
+  });
+});
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentCategory = button.dataset.category;
+
+    document.querySelectorAll("[data-category]").forEach(b => {
+      b.classList.toggle("active", b === button);
+    });
+
+    renderGroups();
+  });
+});
+
+document.getElementById("groupCount").textContent = groups.length;
+
+renderGroups();
+updateFavorites();
+</script>
+
+</body>
+</html>
